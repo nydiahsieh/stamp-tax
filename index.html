@@ -34,9 +34,10 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:var(--text
 .expiry-bell:hover{background:var(--om)}
 .bell-num{background:#fff;color:var(--od);border-radius:10px;padding:1px 7px;font-size:.72rem;font-weight:800}
 
-.container{max-width:1400px;margin:0 auto;padding:18px 14px;
-  display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:18px}
-@media(max-width:860px){.container{grid-template-columns:1fr}}
+.container{max-width:1100px;margin:0 auto;padding:18px 14px;
+  display:flex;flex-direction:column;gap:18px}
+.form-row{display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.form-row{grid-template-columns:1fr}}
 
 .card{background:#fff;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
 .ch{padding:11px 17px;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:7px;color:#fff}
@@ -340,6 +341,7 @@ table.ref tr:nth-child(even) td{background:var(--bp)}
 </div>
 
 <div class="container">
+<div class="form-row">
 <!-- LEFT -->
 <div>
 <div class="card">
@@ -485,7 +487,7 @@ table.ref tr:nth-child(even) td{background:var(--bp)}
 </div>
 </div>
 
-<!-- RIGHT -->
+<!-- RIGHT (統計 + 說明，與表單並排) -->
 <div class="right-col">
   <div class="card">
     <div class="ch green">📊 統計總覽</div>
@@ -497,32 +499,6 @@ table.ref tr:nth-child(even) td{background:var(--bp)}
         <div class="sc"><div class="sn" id="sSum">NT$0</div><div class="sl">應納稅額合計</div></div>
         <div class="sc warn" id="scExpiry"><div class="sn" id="sExpiry">0</div><div class="sl">🔔 60天內到期</div></div>
       </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="ch orange">🗂 計算記錄</div>
-    <div class="cb">
-      <div class="fbar">
-        <select id="ft" onchange="renderTbl()"><option value="">全部類型</option><option value="receipt">銀錢收據</option><option value="movable">買賣動產</option><option value="contract">承攬契據</option><option value="realestate">不動產</option></select>
-        <select id="fs" onchange="renderTbl()"><option value="">全部結果</option><option value="taxable">應稅</option><option value="exempt">免稅</option></select>
-        <select id="fe" onchange="renderTbl()"><option value="">全部期限</option><option value="exp60">60天內到期</option><option value="exp30">30天內到期</option></select>
-        <input type="text" id="fq" placeholder="搜尋合約編號/對象…" oninput="renderTbl()">
-        <button class="btn btn-s btn-sm" onclick="expXlsx()">📥 匯出 Excel</button>
-        <button class="btn btn-d btn-sm" onclick="clearAll()">🗑 清除全部</button>
-      </div>
-      <div class="tw">
-        <table class="rec">
-          <thead><tr>
-            <th>合約編號</th><th>書立日</th><th>起始日</th><th>到期日</th>
-            <th>憑證名稱</th><th>類型</th><th>往來對象</th>
-            <th style="text-align:right">未稅(NTD)</th><th style="text-align:right">含稅(NTD)</th>
-            <th style="text-align:right">應納稅額</th><th>結果</th><th>操作</th>
-          </tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      <div class="empty" id="empty"><span class="ei">📭</span>尚無記錄</div>
     </div>
   </div>
 
@@ -548,7 +524,36 @@ table.ref tr:nth-child(even) td{background:var(--bp)}
     </div>
   </div>
 </div>
+</div><!-- end form-row -->
+
+<!-- 記錄表：獨立全寬顯示 -->
+<div class="card">
+  <div class="ch orange">🗂 計算記錄</div>
+  <div class="cb">
+    <div class="fbar">
+      <select id="ft" onchange="renderTbl()"><option value="">全部類型</option><option value="receipt">銀錢收據</option><option value="movable">買賣動產</option><option value="contract">承攬契據</option><option value="realestate">不動產</option></select>
+      <select id="fs" onchange="renderTbl()"><option value="">全部結果</option><option value="taxable">應稅</option><option value="exempt">免稅</option></select>
+      <select id="fe" onchange="renderTbl()"><option value="">全部期限</option><option value="exp60">60天內到期</option><option value="exp30">30天內到期</option></select>
+      <input type="text" id="fq" placeholder="搜尋合約編號/對象…" oninput="renderTbl()">
+      <button class="btn btn-s btn-sm" onclick="expXlsx()">📥 匯出 Excel</button>
+      <button class="btn btn-d btn-sm" onclick="clearAll()">🗑 清除全部</button>
+    </div>
+    <div class="tw">
+      <table class="rec">
+        <thead><tr>
+          <th>合約編號</th><th>書立日</th><th>起始日</th><th>到期日</th>
+          <th>憑證名稱</th><th>類型</th><th>往來對象</th>
+          <th style="text-align:right">未稅(NTD)</th><th style="text-align:right">含稅(NTD)</th>
+          <th style="text-align:right">應納稅額</th><th>結果</th><th>操作</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty"><span class="ei">📭</span>尚無記錄</div>
+  </div>
 </div>
+
+</div><!-- end container -->
 
 <script>
 if(typeof pdfjsLib!=='undefined')
