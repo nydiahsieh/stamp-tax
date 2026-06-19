@@ -18,7 +18,7 @@
   --shadow:0 2px 8px rgba(0,0,0,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:var(--text);min-height:100vh;overflow-x:hidden}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:var(--text);min-height:100vh;}
 
 .app-header{background:linear-gradient(135deg,var(--bd),var(--bm));color:#fff;
   padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
@@ -34,9 +34,9 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:var(--text
 .expiry-bell:hover{background:var(--om)}
 .bell-num{background:#fff;color:var(--od);border-radius:10px;padding:1px 7px;font-size:.72rem;font-weight:800}
 
-.container{max-width:1200px;margin:0 auto;padding:18px 14px;
-  display:grid;grid-template-columns:460px 1fr;gap:18px}
-@media(max-width:960px){.container{grid-template-columns:1fr}}
+.container{max-width:1400px;margin:0 auto;padding:18px 14px;
+  display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px}
+@media(max-width:860px){.container{grid-template-columns:1fr}}
 
 .card{background:#fff;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
 .ch{padding:11px 17px;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:7px;color:#fff}
